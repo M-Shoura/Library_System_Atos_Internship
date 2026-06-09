@@ -1,0 +1,83 @@
+.form-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+h1 {
+  color: #333;
+}
+
+.link-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #007bff;
+  text-decoration: none;
+}
+.link-back:hover {
+  text-decoration: underline;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box; /* Important for width: 100% to work */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.btn-submit {
+  font-size: 16px;
+  color: white;
+  background-color: #28a745; /* Green */
+  border: none;
+  padding: 12px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #218838;
+}
+
+.btn-submit:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc3545; /* Red */
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+
+.form-group-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.form-group-check input {
+  width: auto;
+  margin-right: 10px;
+}
+.form-group-check label {
+  margin-bottom: 0;
+  font-weight: normal;
+}
+

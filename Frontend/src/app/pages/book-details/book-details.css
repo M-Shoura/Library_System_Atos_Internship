@@ -1,0 +1,114 @@
+/* In: app/pages/book-details/book-details.css */
+
+.details-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family: Arial, sans-serif;
+}
+
+.link-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.link-back:hover {
+  text-decoration: underline;
+}
+
+.details-header {
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+.book-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+}
+.book-author {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #555;
+  margin-top: 5px;
+}
+.book-year {
+  font-size: 0.9rem;
+  color: #777;
+  margin-top: 10px;
+}
+
+/* Status Labels */
+.book-status {
+  margin-bottom: 30px;
+}
+.status-available {
+  background-color: #e0f8e0;
+  color: #28a745;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.status-unavailable {
+  background-color: #f8e0e0;
+  color: #dc3545;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.details-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.details-actions a,
+.details-actions button {
+  display: inline-block;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-edit {
+  color: #fff;
+  background-color: #007bff; /* Blue */
+}
+.btn-edit:hover {
+  background-color: #0056b3;
+}
+
+.btn-delete {
+  color: #fff;
+  background-color: #dc3545; /* Red */
+}
+.btn-delete:hover {
+  background-color: #c82333;
+}
+/* --- ADD THIS AT THE BOTTOM OF YOUR FILE --- */
+
+.btn-delete:disabled {
+  background-color: #c0c0c0; /* Gray background */
+  color: #777;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn-delete:disabled:hover {
+  background-color: #c0c0c0; /* Don't change color on hover */
+}

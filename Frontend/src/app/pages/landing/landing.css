@@ -1,0 +1,103 @@
+/* Using a :host selector makes these styles apply *only* to this component */
+:host {
+  font-family: Arial, sans-serif;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* Full viewport height minus the navbar (60px) */
+  min-height: calc(100vh - 60px); 
+  padding: 0 20px;
+  background: linear-gradient(to right, #005c97, #363795);
+  color: white;
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.cta-button {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  background-color: #ffffff;
+  padding: 15px 30px;
+  border-radius: 50px; /* Gives it a "pill" shape */
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.login-prompt {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+.login-prompt a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* --- Features Section --- */
+.features-section {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.features-section h2 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  color: #363795;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.6;
+}

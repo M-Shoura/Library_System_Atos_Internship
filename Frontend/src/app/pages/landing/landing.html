@@ -1,0 +1,47 @@
+<!-- Landing page content. Do not hide the whole page behind the async pipe. -->
+<div>
+  
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Welcome to Your Personal Library</h1>
+      <p class="hero-subtitle">
+        Manage your books, track what you've borrowed, and discover your next great read.
+      </p>
+
+      <!-- 
+        If the user is logged IN, show a link to the app.
+        If the user is logged OUT, show a link to get started.
+      -->
+      <ng-container *ngIf="isLoggedIn$ | async as isLoggedIn; else loggedOutCTA">
+        <a routerLink="/books" class="cta-button">Go to Your Dashboard</a>
+      </ng-container>
+
+      <ng-template #loggedOutCTA>
+        <a routerLink="/register" class="cta-button">Get Started for Free</a>
+        <p class="login-prompt">
+          Already have an account? <a routerLink="/login">Log in</a>
+        </p>
+      </ng-template>
+
+    </div>
+  </div>
+
+  <div class="features-section">
+    <h2>Everything in One Place</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Track Your Collection</h3>
+        <p>Easily add, edit, and remove books from your digital shelf.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Manage Borrows</h3>
+        <p>Never forget a due date. See who has your books and when they're due back.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Secure & Private</h3>
+        <p>Your library is yours. All your data is secured behind your account.</p>
+      </div>
+    </div>
+  </div>
+
+</div>

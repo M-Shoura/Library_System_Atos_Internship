@@ -1,0 +1,76 @@
+<div class="register-container">
+  <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <h2>Create Account</h2>
+    
+    <!-- --- ADDED: DisplayName Field --- -->
+    <div class="form-group">
+      <label for="displayName">Display Name</label>
+      <input id="displayName" type="text" formControlName="displayName">
+      <div *ngIf="registerForm.get('displayName')?.touched && registerForm.get('displayName')?.errors?.['required']" class="error">
+        Display Name is required.
+      </div>
+    </div>
+
+    <!-- Email Field -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email">
+      <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['required']" class="error">
+        Email is required.
+      </div>
+      <div *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.errors?.['email']" class="error">
+        Must be a valid email.
+      </div>
+    </div>
+
+    <!-- --- ADDED: Phone Field --- -->
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input id="phone" type="tel" formControlName="phone">
+      <div *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.errors?.['required']" class="error">
+        Phone is required.
+      </div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password">
+      <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['required']" class="error">
+        Password is required.
+      </div>
+      <div *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.errors?.['minlength']" class="error">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+
+    <!-- Confirm Password Field -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" type="password" formControlName="confirmPassword">
+      <div *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['required']" class="error">
+        Please confirm your password.
+      </div>
+      <div *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.errors?.['mismatch']" class="error">
+        Passwords do not match.
+      </div>
+    </div>
+
+    <!-- Show error/success messages -->
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" [disabled]="registerForm.invalid" class="btn-submit">
+      Register
+    </button>
+
+    <div class="login-link">
+      Already have an account? <a routerLink="/login">Login here</a>
+    </div>
+  </form>
+</div>

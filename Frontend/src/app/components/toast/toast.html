@@ -1,0 +1,9 @@
+<!-- 
+  This div will only show up if the 'message' variable is not null.
+-->
+<div *ngIf="message" class="toast-container">
+  <div class="toast-message">
+    {{ message }}
+  </div>
+  <button (click)="closeToast()" class="toast-close-btn">&times;</button>
+</div>

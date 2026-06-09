@@ -1,0 +1,51 @@
+# =====================
+# ASP.NET Core
+# =====================
+bin/
+obj/
+wwwroot/lib/
+appsettings.Development.json
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.pdb
+*.log
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Entity Framework
+Migrations/
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Secret files
+secrets.json
+*.Secrets.json
+
+# Rider / JetBrains
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# =====================
+# Angular (IMPORTANT)
+# =====================
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment files (optional but recommended)
+src/environments/environment.prod.ts

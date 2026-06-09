@@ -1,0 +1,14 @@
+<!-- The Navbar is always at the top -->
+<app-navbar></app-navbar>
+
+<!-- The RouterOutlet loads your pages (Login, Books, etc.) -->
+<!-- We add a 'main-content' class for styling -->
+<div class="main-content">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- 
+  The Toast is always on the page, outside the router.
+  It will be invisible until a message comes in.
+-->
+<app-toast></app-toast>

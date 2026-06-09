@@ -1,0 +1,51 @@
+<div class="container">
+  <h1>Book List</h1>
+
+  <div class="controls-container">
+    <div class="search-bar">
+      <input 
+        #searchInput 
+        type="text" 
+        placeholder="Search by title..." 
+        (keyup.enter)="onSearch(searchInput.value)">
+      <button (click)="onSearch(searchInput.value)" class="btn-search">Search</button>
+    </div>
+    
+    <a *ngIf="isAdmin" routerLink="/books/new" class="btn-primary">Add New Book</a>
+  </div>
+  <div *ngIf="isLoading" class="loading-spinner">
+    <p>Loading...</p>
+  </div>
+  
+  <div *ngIf="!isLoading && books.length === 0" class="no-results">
+    <p>No books found for "{{ searchTerm }}".</p>
+  </div>
+  <div class="book-grid" *ngIf="!isLoading && books.length > 0">
+    
+    <div class="book-card" *ngFor="let book of books">
+      
+      <a [routerLink]="['/books', book.id]" class="book-title-link">
+        <div class="book-title">{{ book.title }}</div>
+      </a>
+      
+      <div class="book-author">by {{ book.author }}</div>
+      <div class="book-year">Published: {{ book.publishedYear }}</div>
+      
+      <div class="book-status">
+        <span *ngIf="book.isAvailable" class="status-available">Available</span>
+        <span *ngIf="!book.isAvailable" class="status-unavailable">Checked Out</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="pagination-controls" *ngIf="!isLoading && (currentPage > 1 || !isLastPage)">
+    <button (click)="onPrevious()" [disabled]="currentPage === 1">
+      &larr; Previous
+    </button>
+    <span>Page {{ currentPage }}</span>
+    <button (click)="onNext()" [disabled]="isLastPage">
+      Next &rarr;
+    </button>
+  </div>
+  </div>

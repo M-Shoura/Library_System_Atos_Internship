@@ -1,0 +1,62 @@
+<nav class="navbar">
+  <div class="nav-container">
+    
+    <a routerLink="/" class="nav-logo">{{ logoText }}</a>
+
+    <ul class="nav-menu">
+      
+      <ng-container *ngIf="isLoggedIn$ | async as isLoggedIn; else loggedOutLinks">
+        <li>
+          <a routerLink="/books" routerLinkActive="active-link">Books</a>
+        </li>
+        
+        <li *ngIf="isMember">
+          <a routerLink="/my-borrows" routerLinkActive="active-link">My Borrows</a>
+        </li>
+
+        <li *ngIf="isAdmin">
+          <a routerLink="/borrow-records" routerLinkActive="active-link">View Borrows</a>
+        </li>
+        
+        <li>
+          <a routerLink="/about-us" routerLinkActive="active-link">About Us</a>
+        </li>
+
+        <li class="notification-bell-container">
+          <button (click)="toggleNotificationDropdown()" class="bell-button">
+            &#128276; <span *ngIf="unreadCount > 0" class="notification-badge">
+              {{ unreadCount }}
+            </span>
+          </button>
+          
+          <div *ngIf="showNotificationDropdown" class="notification-dropdown">
+            <div class="dropdown-header">
+              <h3>Notifications</h3>
+              <button (click)="clearNotifications()" class="clear-btn">Clear All</button>
+            </div>
+            <ul class="notification-list">
+              <li *ngIf="notifications.length === 0" class="no-notifications">
+                No new notifications
+              </li>
+              <li *ngFor="let notification of notifications" class="notification-item">
+                {{ notification }}
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a (click)="onLogout()" class="logout-link">Logout</a>
+        </li>
+        </ng-container>
+
+      <ng-template #loggedOutLinks>
+        <li>
+          <a routerLink="/login" routerLinkActive="active-link">Login</a>
+        </li>
+        <li>
+          <a routerLink="/register" routerLinkActive="active-link">Register</a>
+        </li>
+      </ng-template>
+      </ul>
+  </div>
+</nav>

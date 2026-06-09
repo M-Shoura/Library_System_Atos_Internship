@@ -1,0 +1,63 @@
+<div class="container">
+  <h1>Borrowed Book Records</h1>
+
+  <div class="search-bar">
+    <input 
+      #searchInput 
+      type="text" 
+      
+      placeholder="Search by user name..." 
+      (keyup.enter)="onSearch(searchInput.value)">
+    <button (click)="onSearch(searchInput.value)" class="btn-search">Search</button>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <table class="records-table" *ngIf="records.length > 0">
+      <thead>
+        <tr>
+          <th>Book Title</th>
+          <th>Member Name</th>
+          <th>Borrowed On</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of records">
+          <td>{{ record.bookTitle }}</td>
+          <td>{{ record.memberName }}</td>
+          <td>{{ record.borrowDate | date: 'medium' }}</td>
+          <td>{{ record.dueDate | date: 'mediumDate' }}</td>
+          <td>
+            <span *ngIf="!record.returnDate" class="status-out">Checked Out</span>
+            <span *ngIf="record.returnDate" class="status-returned">Returned</span>
+          </td>
+          <td>
+            <button *ngIf="!record.returnDate" (click)="onReturnBook(record.id)" class="btn-return">
+              Mark as Returned
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div *ngIf="isLoading" class="loading-spinner">
+    <p>Loading records...</p>
+  </div>
+
+  <div *ngIf="!isLoading && records.length === 0" class="no-results">
+    <p>No records found.</p>
+  </div>
+
+  <div class="pagination-controls" *ngIf="!isLoading && (currentPage > 1 || !isLastPage)">
+    <button (click)="onPrevious()" [disabled]="currentPage === 1">
+      &larr; Previous
+    </button>
+    <span>Page {{ currentPage }}</span>
+    <button (click)="onNext()" [disabled]="isLastPage">
+      Next &rarr;
+    </button>
+  </div>
+</div>

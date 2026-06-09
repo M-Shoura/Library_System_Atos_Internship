@@ -1,0 +1,54 @@
+<div class="details-container" *ngIf="book$ | async as book; else loading">
+  
+  <a routerLink="/books" class="link-back">&larr; Back to list</a>
+
+  <div class="details-header">
+    <h1 class="book-title">{{ book.title }}</h1>
+    <h2 class="book-author">by {{ book.author }}</h2>
+    <span class="book-year">Published: {{ book.publishedYear }}</span>
+  </div>
+
+  <div class="book-status">
+    <span *ngIf="book.isAvailable" class="status-available">
+      Available
+    </span>
+    <span *ngIf="!book.isAvailable" class="status-unavailable">
+      Checked Out
+    </span>
+  </div>
+
+  <div *ngIf="isMember" class="details-actions member-actions">
+    <button 
+      (click)="onBorrow()" 
+      [disabled]="!book.isAvailable" 
+      class="btn-borrow">
+      {{ book.isAvailable ? 'Borrow Now' : 'Currently Unavailable' }}
+    </button>
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+
+  <div *ngIf="isAdmin" class="details-actions admin-actions">
+    
+    <a [routerLink]="['/books/edit', book.id]" class="btn-edit">
+      Edit Book
+    </a>
+    
+    <button 
+      (click)="onDelete()" 
+      class="btn-delete"
+      [disabled]="!book.isAvailable"
+      title="{{ !book.isAvailable ? 'Cannot delete a book that is currently checked out' : 'Delete this book' }}">
+      Delete Book
+    </button>
+    </div>
+
+</div>
+
+<ng-template #loading>
+  <p>Loading book details...</p>
+</ng-template>

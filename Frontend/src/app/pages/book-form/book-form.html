@@ -1,0 +1,40 @@
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Edit Book' : 'Add a New Book' }}</h1>
+  <a routerLink="/books" class="link-back">&larr; Back to list</a>
+
+  <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input id="title" type="text" formControlName="title">
+      <div *ngIf="bookForm.get('title')?.touched && bookForm.get('title')?.invalid" class="error">
+        Title is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Author</label>
+      <input id="author" type="text" formControlName="author">
+      <div *ngIf="bookForm.get('author')?.touched && bookForm.get('author')?.invalid" class="error">
+        Author is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="publishedYear">Published Year</label>
+      <input id="publishedYear" type="number" formControlName="publishedYear">
+      <div *ngIf="bookForm.get('publishedYear')?.touched && bookForm.get('publishedYear')?.invalid" class="error">
+        A valid year is required.
+      </div>
+    </div>
+
+    <div class="form-group-check">
+      <input id="isAvailable" type="checkbox" formControlName="isAvailable">
+      <label for="isAvailable">Is Available?</label>
+    </div>
+
+    <button type="submit" [disabled]="bookForm.invalid" class="btn-submit">
+      {{ isEditMode ? 'Save Changes' : 'Save Book' }}
+    </button>
+  </form>
+</div>
